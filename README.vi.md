@@ -4,7 +4,7 @@ Bộ patch **pure-XIP ROMPatcher+**, công cụ dịch ngược (disassembler) v
 
 > English version: [README.md](README.md).
 
-Tác giả: **Ngọc Sang** (Việt Nam).
+Tác giả: **thuvipne (zunzu)** (Việt Nam).
 
 ---
 

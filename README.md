@@ -4,7 +4,7 @@ Pure-XIP **ROMPatcher+** patches, reverse-engineering tools, and an auto-porting
 
 > Tiếng Việt: xem [README.vi.md](README.vi.md).
 
-Author: **Ngọc Sang** (Việt Nam).
+Author: **thuvipne (zunzu)** (Việt Nam).
 
 ---
 
