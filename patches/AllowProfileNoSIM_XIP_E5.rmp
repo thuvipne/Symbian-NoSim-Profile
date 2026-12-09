@@ -1,0 +1,14 @@
+; Allow switching out of Offline profile without SIM on Nokia E5-00 / E72 (S60v3 FP2 - PURE XIP)
+; Targets: Z:\sys\bin\sysstart.exe (XIP) + Z:\sys\bin\starterclient.dll (XIP)
+; Verified 3/3 unique on Nokia E5-00 (sysstart.exe 56,152B + starterclient.dll 868B) AND Nokia E72 (all tested FWs)!
+; Apply via ROMPatcher+ v3.1 Full -> Add to auto (DomainSrv) -> Reboot.
+; Turn OFF & reboot when inserting a real SIM card for cellular service.
+
+; 1. sysstart.exe (XIP, off 0x08036): publish KPSSimStatus = ESimUsable (0x65) instead of ESimNotPresent (0x68)
+SnR:sys\bin\sysstart.exe:002806D064206821A06031206160:002806D064206521A06031206160
+
+; 2. sysstart.exe (XIP, off 0x07fc0): publish KPSSimStatus = ESimUsable (0x65) instead of ESimNotReady (0x69)
+SnR:sys\bin\sysstart.exe:10B54168642904D1692141603120:10B54168642904D1652141603120
+
+; 3. starterclient.dll (XIP, off 0x00130): RStarterSession::SetState returns KErrNone (0) cleanly without touching RF
+SnR:sys\bin\starterclient.dll:00910021049101216A4600F011F902001000:00910021049101216A460020002002001000

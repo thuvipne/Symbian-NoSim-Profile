@@ -1,0 +1,17 @@
+; Allow switching out of Offline profile without SIM on Nokia E72
+; Target: Z:\sys\bin\SysAp.exe (analyzed from exact firmware binary, size 75796 bytes)
+; Note: Apply via ROMPatcher+ -> Add to Auto (DomainSrv) -> Reboot phone.
+;       Turn OFF this patch when inserting a real SIM card so cellular radio works normally.
+
+; 1. CSysApOfflineModeController::GoOnlineIfPossibleL (off 0x093c4):
+;    Skip KPSSimStatus == ESimNotPresent check -> allow leaving Offline from Power Key menu
+SnR:sys\bin\SysAp.exe:A068FAF7FAFE002809D0A068FAF7:A068FAF7FAFE002809E0A068FAF7
+
+; 2. CSysApOfflineModeController::SwitchFromOfflineToOnlineModeL (off 0x0933c):
+;    Take built-in DoNotActivateRF branch -> skip RStarterSession::SetState(ENormal)
+;    so SysAp keeps General/Silent/Meeting profile and sets NetworkConnectionAllowed=1
+SnR:sys\bin\SysAp.exe:006900280ED1A0686421F9F783F9:006900280EE0A0686421F9F783F9
+
+; 3. CSysApOfflineModeController::SwitchFromOnlineToOfflineModeL (off 0x092cc):
+;    Allow switching back to Offline cleanly even if Starter is already in Offline state
+SnR:sys\bin\SysAp.exe:80686721F9F7C1F9002808D0A068:80686721F9F7C1F9002808E0A068

@@ -1,0 +1,16 @@
+; Allow switching out of Offline profile without SIM on Nokia E72 (UNIVERSAL PURE XIP)
+; Targets: Z:\sys\bin\sysstart.exe (XIP) + Z:\sys\bin\starterclient.dll (XIP)
+; BL-free SnR patterns -> works across multiple Nokia E72 firmware versions (tested on v1 & v2 dumps)!
+; Apply via ROMPatcher+ v3.1 Full -> Add to auto (DomainSrv) -> Reboot.
+; Turn OFF & reboot when inserting a real SIM card for cellular service.
+
+; 1. sysstart.exe (XIP): publish KPSSimStatus = ESimUsable (0x65) instead of ESimNotPresent (0x68)
+;    (BL-free 14B pattern: cmp r0,#0; beq +6; movs r0,#0x64; movs r1,#0x68->0x65; str r0,[r4,#8]; movs r0,#0x31; str r1,[r4,#4])
+SnR:sys\bin\sysstart.exe:002806D064206821A06031206160:002806D064206521A06031206160
+
+; 2. sysstart.exe (XIP): publish KPSSimStatus = ESimUsable (0x65) instead of ESimNotReady (0x69)
+;    (BL-free 14B pattern: push {r4,lr}; ldr r1,[r0,#4]; cmp r1,#0x64; bne +4; movs r1,#0x69->0x65; str r1,[r0,#4]; movs r0,#0x31)
+SnR:sys\bin\sysstart.exe:10B54168642904D1692141603120:10B54168642904D1652141603120
+
+; 3. starterclient.dll (XIP): RStarterSession::SetState returns KErrNone (0) cleanly without touching RF
+SnR:sys\bin\starterclient.dll:00910021049101216A4600F011F902001000:00910021049101216A460020002002001000

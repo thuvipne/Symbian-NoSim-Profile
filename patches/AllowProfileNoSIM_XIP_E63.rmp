@@ -1,0 +1,17 @@
+; Allow switching out of Offline profile without SIM on Nokia E63 & E71 (S60v3 FP1 - PURE XIP SysAp)
+; Target: Z:\sys\bin\SysAp.exe (XIP CORE ROM, verified on both Nokia E63 and Nokia E71!)
+; Because SysAp.exe is XIP ROM on Nokia E63, this patch works IMMEDIATELY on Apply (no DomainSrv needed!)
+; Just Apply in ROMPatcher+ (or set normal "Add to auto") -> press Power Key -> General -> Yes!
+; Turn OFF this patch when inserting a real SIM card for cellular calls/SMS.
+
+; 1. CSysApOfflineModeController::GoOnlineIfPossibleL (off 0x09bea):
+;    Skip FP1 SIM status (r6==8) & SIM present (r5==1) checks -> jump directly to "Leave Offline?" prompt
+SnR:sys\bin\SysAp.exe:002801D1082E06D1012D04D1A0680221:002803E0082E06D1012D04D1A0680221
+
+; 2. CSysApOfflineModeController::SwitchFromOfflineToOnlineModeL (off 0x09b38):
+;    Always take built-in iDoNotActivateRF branch -> keep cellular RF off (saves battery), set NetworkConnectionAllowed=1
+SnR:sys\bin\SysAp.exe:70B504000069002500280ED1A068:70B504000069002500280EE0A068
+
+; 3. CSysApOfflineModeController::SwitchFromOnlineToOfflineModeL (off 0x09aae):
+;    Allow switching back to Offline cleanly even when RF is already off
+SnR:sys\bin\SysAp.exe:A0680421F8F7CDFE002808D0A0680021:A0680421F8F7CDFE002808E0A0680021
