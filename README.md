@@ -97,3 +97,11 @@ See [docs/PORTING_GUIDE.md](docs/PORTING_GUIDE.md) and [docs/TECHNICAL.md](docs/
     ├── CFW_COOKING.md                               # Cooking into ROFS2/UDA CFW safely
     └── POSTS_SHARE.md                               # Ready-to-share Facebook & Telegram posts
 ```
+
+---
+
+## Support / Donate
+If this project saved you time or brought your classic Nokia back to life, consider buying me a coffee ☕:
+
+- **PayPal:** https://paypal.me/thuvipne
+

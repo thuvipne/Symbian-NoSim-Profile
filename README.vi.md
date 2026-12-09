@@ -57,3 +57,11 @@ Vì `SysAp.exe` trên E72/E5-00 nằm ở ROFS2, patch cần chạy sớm ngay l
 - 📱 [docs/PORTING_GUIDE.md](docs/PORTING_GUIDE.md) — Hướng dẫn dùng `tools/generate_nosim_patch.py` để port sang các máy Nokia khác (E52, E71, N86, N96, 5800...).
 - 🔥 [docs/CFW_COOKING.md](docs/CFW_COOKING.md) — Hướng dẫn tích hợp vào CFW (ROFS2/UDA).
 - 🔁 [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md) — Tài liệu bàn giao đầy đủ để tiếp tục phát triển trên máy khác.
+
+---
+
+## Ủng hộ / Donate
+Nếu dự án giúp ích cho bạn, mời ủng hộ mình một cốc cà phê nhé ☕:
+
+- **PayPal:** https://paypal.me/thuvipne
+
