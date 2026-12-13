@@ -1,0 +1,22 @@
+; Allow switching out of Offline + AUTO-BOOT INTO GENERAL/LAST PROFILE without SIM (Nokia E63 & E71, S60v3 FP1)
+; Target: Z:\sys\bin\SysAp.exe (XIP CORE ROM)
+; - Without DomainSrv (Apply / normal Add to auto): allows switching Offline <-> General immediately on Apply.
+; - With DomainSrv (Add to auto (DomainSrv)): ALSO keeps General/last chosen profile automatically across reboots!
+; Turn OFF this patch when inserting a real SIM card for cellular calls/SMS.
+
+; 1. CSysApOfflineModeController::GoOnlineIfPossibleL (off 0x09bea):
+;    Skip FP1 SIM status (r6==8) & SIM present (r5==1) checks -> jump directly to "Leave Offline?" prompt
+SnR:sys\bin\SysAp.exe:002801D1082E06D1012D04D1A0680221:002803E0082E06D1012D04D1A0680221
+
+; 2. CSysApOfflineModeController::SwitchFromOfflineToOnlineModeL (off 0x09b38):
+;    Always take built-in iDoNotActivateRF branch -> keep cellular RF off (saves battery), set NetworkConnectionAllowed=1
+SnR:sys\bin\SysAp.exe:70B504000069002500280ED1A068:70B504000069002500280EE0A068
+
+; 3. CSysApOfflineModeController::SwitchFromOnlineToOfflineModeL (off 0x09aae):
+;    Allow switching back to Offline cleanly even when RF is already off
+SnR:sys\bin\SysAp.exe:A0680421F8F7CDFE002808D0A0680021:A0680421F8F7CDFE002808E0A0680021
+
+; 4. SysAp Boot Offline Handler (off 0x07348):
+;    When booting without SIM (r0 == 0x66), skip ForceOffline (SetProfileL(5)) and jump to 0x80f7a6a8
+;    -> sets NetworkConnectionAllowed=1 (CenRep + P&S) without waking RF, keeping your General/last profile on reboot!
+SnR:sys\bin\SysAp.exe:652833D0662830D1A069:652833D0662830D14EE0

@@ -12,9 +12,8 @@ Author: **thuvipne (zunzu)** (Việt Nam).
 
 | Device | Platform | Patch File | Method | DomainSrv Needed? | Status |
 |---|---|---|---|---|---|
-| **Nokia E72** (RM-530, multiple FWs) | S60v3 FP2 (Symbian 9.3) | [AllowProfileNoSIM_XIP_E72_Universal.rmp](patches/AllowProfileNoSIM_XIP_E72_Universal.rmp) | Pure-XIP `sysstart.exe` + `starterclient.dll` | **Yes** (`Add to auto (DomainSrv)`) | **Verified on real hardware** |
-| **Nokia E5-00** (RM-632) | S60v3 FP2 (Symbian 9.3) | [AllowProfileNoSIM_XIP_E5.rmp](patches/AllowProfileNoSIM_XIP_E5.rmp) *(same universal SnR as E72)* | Pure-XIP `sysstart.exe` + `starterclient.dll` | **Yes** (`Add to auto (DomainSrv)`) | **Verified on real hardware** |
-| **Nokia E63** (RM-437) & **Nokia E71** (RM-346) | S60v3 FP1 (Symbian 9.2) | [AllowProfileNoSIM_XIP_E63.rmp](patches/AllowProfileNoSIM_XIP_E63.rmp) | Pure-XIP `SysAp.exe` (`CSysApOfflineModeController`) | **No!** Works **immediately on Apply** | **Verified on real hardware** |
+| **Nokia E72** (RM-530, multi-FW) & **Nokia E5-00** (RM-632) | S60v3 FP2 (Symbian 9.3) | [**AllowProfileNoSIM_XIP_E72_E5_AutoOnline.rmp**](patches/AllowProfileNoSIM_XIP_E72_E5_AutoOnline.rmp) *(Recommended — keeps General across reboots!)*<br>[AllowProfileNoSIM_XIP_E72_Universal.rmp](patches/AllowProfileNoSIM_XIP_E72_Universal.rmp) / [AllowProfileNoSIM_XIP_E5.rmp](patches/AllowProfileNoSIM_XIP_E5.rmp) *(base)* | Pure-XIP `sysstart.exe` + `starterclient.dll` | **Yes** (`Add to auto (DomainSrv)`) | **Verified on real hardware** |
+| **Nokia E63** (RM-437) & **Nokia E71** (RM-346) | S60v3 FP1 (Symbian 9.2) | [**AllowProfileNoSIM_XIP_E63_E71_AutoOnline.rmp**](patches/AllowProfileNoSIM_XIP_E63_E71_AutoOnline.rmp) *(AutoOnline — keeps General across reboots with DomainSrv)*<br>[AllowProfileNoSIM_XIP_E63.rmp](patches/AllowProfileNoSIM_XIP_E63.rmp) *(3-hunk base — instant Apply, no DomainSrv)* | Pure-XIP `SysAp.exe` (`CSysApOfflineModeController` + boot handler) | **Optional** (`Add to auto (DomainSrv)` only for AutoOnline) | **Verified on real hardware** |
 
 ---
 
@@ -31,12 +30,16 @@ Author: **thuvipne (zunzu)** (Việt Nam).
 
 ## Quick Install
 
-### A. Nokia E63 & Nokia E71 (S60v3 FP1) — Instant Apply, No DomainSrv Needed!
+### A. Nokia E63 & Nokia E71 (S60v3 FP1)
 Because `SysAp.exe` lives in XIP CORE ROM on E63/E71, Shadow RAM patching takes effect live immediately:
-1. Copy `patches/AllowProfileNoSIM_XIP_E63.rmp` to `E:\patches\`.
-2. Open **ROMPatcher+** → select `AllowProfileNoSIM_XIP_E63` → **Apply** (green checkmark).
-   - *(Optional)* Set normal **Add to auto** so it re-applies automatically after reboot.
-3. No reboot required — tap **Power key → General → Yes**.
+- **Instant mode (no DomainSrv needed):**
+  1. Copy `patches/AllowProfileNoSIM_XIP_E63.rmp` to `E:\patches\`.
+  2. Open **ROMPatcher+** → select `AllowProfileNoSIM_XIP_E63` → **Apply** (green checkmark) *(optional: normal **Add to auto**)*.
+  3. No reboot required — tap **Power key → General → Yes**.
+- **AutoOnline mode (keeps General / last chosen profile automatically after reboot):**
+  1. Install DomainSrv (same 3 steps as section B below) and copy `patches/AllowProfileNoSIM_XIP_E63_E71_AutoOnline.rmp` to `E:\patches\`.
+  2. In **ROMPatcher+ v3.1 (Full)**: **Apply** → **Options → Add to auto (DomainSrv)** → reboot.
+  3. Switch to **General** once — every subsequent reboot stays in your chosen profile automatically!
 
 ### B. Nokia E72 & Nokia E5-00 (S60v3 FP2) — Requires ROMPatcher+ v3.1 Full + DomainSrv
 Because `SysAp.exe` is in ROFS2 on E72/E5-00, the patch targets XIP `sysstart.exe` + `starterclient.dll` during early boot before `sysstart.exe` checks the SIM slot:
@@ -45,10 +48,10 @@ Because `SysAp.exe` is in ROFS2 on E72/E5-00, the patch targets XIP `sysstart.ex
    - Copy `release/domainsrv/C_sys_hash_domainsrv.exe` (20 bytes, SHA-1 verified) → `C:\sys\hash\` and rename it to **`domainsrv.exe`** (`C:\sys\hash\domainsrv.exe`).
    - Verify `C:\sys\bin\0RPAutoStart.exe` exists (if missing, copy `release/domainsrv/0RPAutoStart.exe` → `C:\sys\bin\`).
 2. **Enable patch with DomainSrv:**
-   - Copy `patches/AllowProfileNoSIM_XIP_E72_Universal.rmp` (or `AllowProfileNoSIM_XIP_E5.rmp`) → `E:\patches\`.
+   - Copy `patches/AllowProfileNoSIM_XIP_E72_E5_AutoOnline.rmp` *(recommended — automatically remembers General/last profile across reboots!)* → `E:\patches\`.
    - Open **ROMPatcher+ v3.1 (Full)** → select patch → **Apply** (confirm green checkmark) → **Options → Add to auto (DomainSrv)** (blue/purple border).
 3. **Reboot** (with no SIM inserted).
-4. Open ROMPatcher+ v3.1 to verify the patch is already green on boot (`C:\FDomain\0RPAutostartTrue` is created when DomainSrv runs), then tap **Power key → General → Yes**.
+4. Open ROMPatcher+ v3.1 to verify the patch is already green on boot (`C:\FDomain\0RPAutostartTrue` is created when DomainSrv runs), then tap **Power key → General → Yes**. From the next reboot onward, your E72/E5-00 stays in General (or your last chosen profile) automatically!
 
 *(DomainSrv binaries in `release/domainsrv/` are from Il.Socio's ROMPatcher+ v3.1 package, included for convenience.)*
 
@@ -80,9 +83,11 @@ See [docs/PORTING_GUIDE.md](docs/PORTING_GUIDE.md) and [docs/TECHNICAL.md](docs/
 ├── LICENSE                                          # MIT License
 ├── PROJECT_HANDOFF.md                               # Technical handoff & roadmap
 ├── patches/
-│   ├── AllowProfileNoSIM_XIP_E72_Universal.rmp      # Verified Nokia E72 (multi-FW universal)
-│   ├── AllowProfileNoSIM_XIP_E5.rmp                 # Verified Nokia E5-00 (S60v3 FP2)
-│   ├── AllowProfileNoSIM_XIP_E63.rmp                # Verified Nokia E63 & E71 (S60v3 FP1, no DomainSrv)
+│   ├── AllowProfileNoSIM_XIP_E72_E5_AutoOnline.rmp  # Recommended: E72 & E5-00 (FP2) + auto-keep profile on reboot
+│   ├── AllowProfileNoSIM_XIP_E63_E71_AutoOnline.rmp # Recommended: E63 & E71 (FP1) + auto-keep profile on reboot
+│   ├── AllowProfileNoSIM_XIP_E72_Universal.rmp      # Base Nokia E72 (multi-FW universal)
+│   ├── AllowProfileNoSIM_XIP_E5.rmp                 # Base Nokia E5-00 (S60v3 FP2)
+│   ├── AllowProfileNoSIM_XIP_E63.rmp                # Base Nokia E63 & E71 (S60v3 FP1, no DomainSrv needed)
 │   └── legacy/
 │       └── AllowProfileNoSIM_ROFS2_SysAp_E72.rmp    # Archived ROFS2 reference for CFW cooking
 ├── release/

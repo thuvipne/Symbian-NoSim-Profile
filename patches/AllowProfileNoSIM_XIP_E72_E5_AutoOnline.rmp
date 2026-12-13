@@ -1,0 +1,18 @@
+; Allow switching out of Offline + AUTO-BOOT INTO GENERAL/LAST PROFILE without SIM (Nokia E72 & E5-00, S60v3 FP2)
+; Targets: Z:\sys\bin\sysstart.exe (XIP) + Z:\sys\bin\starterclient.dll (XIP)
+; Verified 4/4 unique across E72 FW1 (56,152B), E72 FW2 (56,112B), and E5-00 (56,152B)!
+; Apply via ROMPatcher+ v3.1 Full -> Add to auto (DomainSrv) -> Reboot.
+; Turn OFF & reboot when inserting a real SIM card for cellular service.
+
+; 1. sysstart.exe (XIP): publish KPSSimStatus = ESimUsable (0x65) instead of ESimNotPresent (0x68)
+SnR:sys\bin\sysstart.exe:002806D064206821A06031206160:002806D064206521A06031206160
+
+; 2. sysstart.exe (XIP): publish KPSSimStatus = ESimUsable (0x65) instead of ESimNotReady (0x69)
+SnR:sys\bin\sysstart.exe:10B54168642904D1692141603120:10B54168642904D1652141603120
+
+; 3. sysstart.exe (XIP): MapToGlobalSystemState(11) publishes ESwStateNormalRfOn (0x6D) instead of ESwStateNormalRfOff (0x6E)
+;    -> sysstart still boots safely via no-SIM RF-off internal path (zero RF/PIN hang), while SysAp keeps your General/last profile on reboot!
+SnR:sys\bin\sysstart.exe:6D2000BD6E2000BD6F2000BD702000BD712000BD722000BD732000BD752000BD:6D2000BD6D2000BD6F2000BD702000BD712000BD722000BD732000BD752000BD
+
+; 4. starterclient.dll (XIP): RStarterSession::SetState returns KErrNone (0) cleanly without touching RF
+SnR:sys\bin\starterclient.dll:00910021049101216A4600F011F902001000:00910021049101216A460020002002001000

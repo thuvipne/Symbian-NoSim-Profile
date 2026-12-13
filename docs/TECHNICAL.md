@@ -32,6 +32,12 @@ SnR:sys\bin\sysstart.exe:10B54168642904D1692141603120:10B54168642904D16521416031
 SnR:sys\bin\starterclient.dll:00910021049101216A4600F011F902001000:00910021049101216A460020002002001000
 ```
 
+#### AutoOnline Extension (FP2 — `patches/AllowProfileNoSIM_XIP_E72_E5_AutoOnline.rmp`)
+Adds 1 byte in `sysstart.exe` (`MapToGlobalSystemState`, state 11): publishes `ESwStateNormalRfOn (0x6D)` instead of `ESwStateNormalRfOff (0x6E)` so `SysAp` automatically keeps the user's General/last profile across reboots while `sysstart.exe` still takes the safe no-SIM RF-off internal path:
+```text
+SnR:sys\bin\sysstart.exe:6D2000BD6E2000BD6F2000BD702000BD712000BD722000BD732000BD752000BD:6D2000BD6D2000BD6F2000BD702000BD712000BD722000BD732000BD752000BD
+```
+
 ---
 
 ### B. S60v3 FP1 (Symbian 9.2 — Nokia E63 & Nokia E71): Direct XIP `SysAp.exe` (No DomainSrv Needed!)
